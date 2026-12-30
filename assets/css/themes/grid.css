@@ -1,0 +1,205 @@
+/* Direction: Structured light. Generated, then tuned by hand. */
+:root {
+  --bg-main: #F2F4F7;
+  --bg-sidebar: #FFFFFF;
+  --bg-header: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F4F6F9;
+  --bg-surface-hover: #EDF1F6;
+  --text-primary: #111827;
+  --text-secondary: #5B6472;
+  --text-muted: #8A93A0;
+  --border-color: #D6DBE2;
+  --border-strong: #C2C9D3;
+  --neon-cyan: #2B5CE6;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E8EEFC;
+  --accent-soft-border: #BFD0F7;
+  --radiusCard: 4px;
+  --radiusCtl: 3px;
+  --shadow: none;
+  --shadowHover: none;
+  --padY: 9px;
+  --padX: 12px;
+  --headBg: #F1F4F8;
+  --rowBorder: #E3E7ED;
+  --navActive: #E8EEFC;
+  --navActiveText: #1E44A8;
+  --navBar: #2B5CE6;
+  --navRadius: 3px;
+  --gradient-primary: #2B5CE6;
+  --gradient-secondary: #2B5CE6;
+  --gradient-accent: #2B5CE6;
+}
+
+/* ---- the same fixes in every direction -------------------------------- */
+html { font-size: 15px; }
+body {
+  background: #F2F4F7 !important;
+  background-image: none !important;
+  color: #111827 !important;
+  font-size: 13.6px !important;
+  line-height: 1.55 !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* no gradients, no glows, no pulsing: those are what read as cheap */
+[class*="bg-gradient"] { background-image: none !important; }
+[class*="text-transparent"] {
+  color: #111827 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background-image: none !important;
+}
+[class*="animate-"] { animation: none !important; }
+[class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+[class*="shadow"] { box-shadow: none !important; }
+[class*="rounded-"] { border-radius: 3px !important; }
+.rounded-full, [class*="rounded-full"] { border-radius: 999px !important; }
+
+/* ---- surfaces --------------------------------------------------------- */
+#sidebar { background: #FFFFFF !important; border-left: 1px solid #D6DBE2 !important; }
+#top-bar { background: #FFFFFF !important; border-bottom: 1px solid #D6DBE2 !important; height: 60px !important; }
+#main-content, #page-content { background: #F2F4F7 !important; }
+.card, .stat-card {
+  background: #FFFFFF !important;
+  border: 1px solid #D6DBE2 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.card:hover, .stat-card:hover { border-color: #C2C9D3 !important; box-shadow: none !important; transform: none !important; }
+.card-header { background: transparent !important; border-bottom: 1px solid #D6DBE2 !important; padding: 14px 18px !important; }
+.card-body { padding: 18px !important; }
+
+/* ---- type ------------------------------------------------------------- */
+h1, h2, h3, .card-header h3, #page-title {
+  color: #111827 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
+}
+#page-title { font-size: 1.15rem !important; }
+.form-label { color: #5B6472 !important; font-size: 0.78rem !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+p, span, div, td, th, label, li { color: inherit; }
+
+/* ---- the slate palette is remapped, so no page keeps the old colours -- */
+[class*="text-white"], [class*="text-slate-1"], [class*="text-slate-2"] { color: #111827 !important; }
+[class*="text-slate-3"], [class*="text-slate-4"], [class*="text-slate-5"] { color: #5B6472 !important; }
+[class*="text-slate-6"] { color: #8A93A0 !important; }
+[class*="text-cyan"], [class*="text-blue"], [class*="text-indigo"], [class*="text-violet"] { color: #2B5CE6 !important; }
+[class*="bg-slate-9"], [class*="bg-slate-8"] { background-color: #F4F6F9 !important; }
+[class*="bg-slate-7"] { background-color: #EDF1F6 !important; }
+[class*="border-slate-7"], [class*="border-slate-8"], [class*="border-cyan"], [class*="border-blue"] { border-color: #D6DBE2 !important; }
+
+/* ---- controls --------------------------------------------------------- */
+.form-input, input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select, textarea {
+  background: #FFFFFF !important;
+  border: 1px solid #D6DBE2 !important;
+  border-radius: 3px !important;
+  color: #111827 !important;
+  font-size: 0.86rem !important;
+  padding: 8px 11px !important;
+}
+.form-input:focus, input:focus, select:focus, textarea:focus {
+  border-color: #2B5CE6 !important;
+  box-shadow: 0 0 0 3px #E8EEFC !important;
+  outline: none !important;
+}
+select.form-input option { background: #FFFFFF !important; color: #111827 !important; }
+.btn { border-radius: 3px !important; font-size: 0.85rem !important; font-weight: 600 !important; padding: 8px 16px !important; box-shadow: none !important; transform: none !important; }
+.btn-primary { background: #2B5CE6 !important; color: #FFFFFF !important; border: 1px solid #2B5CE6 !important; }
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-secondary { background: #F4F6F9 !important; color: #111827 !important; border: 1px solid #D6DBE2 !important; }
+.btn-secondary:hover { background: #EDF1F6 !important; color: #111827 !important; border-color: #C2C9D3 !important; }
+.btn-danger { background: transparent !important; color: #B4433C !important; border: 1px solid #E4C4C1 !important; }
+.btn-success { background: transparent !important; color: #2B5CE6 !important; border: 1px solid #BFD0F7 !important; }
+.btn-sm { padding: 5px 10px !important; font-size: 0.78rem !important; }
+
+/* ---- navigation ------------------------------------------------------- */
+.nav-item {
+  border-radius: 3px !important;
+  margin: 1px 10px !important;
+  padding: 9px 12px !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  color: #5B6472 !important;
+  border-right: none !important;
+  border-inline-start: 3px solid transparent !important;
+}
+.nav-item i { color: #8A93A0 !important; font-size: 0.95rem !important; width: 20px !important; }
+.nav-item:hover { background: #F4F6F9 !important; color: #111827 !important; transform: none !important; }
+.nav-item:hover i { color: #5B6472 !important; }
+.nav-item.active {
+  background: #E8EEFC !important;
+  color: #1E44A8 !important;
+  border-inline-start-color: #2B5CE6 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+.nav-item.active i { color: #2B5CE6 !important; }
+
+/* ---- tables: readable at a glance, same density ----------------------- */
+.data-table thead { background: #F1F4F8 !important; }
+.data-table th {
+  padding: 9px 12px !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: #5B6472 !important;
+  border-bottom: 1px solid #C2C9D3 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.data-table td {
+  padding: 9px 12px !important;
+  font-size: 0.84rem !important;
+  border-bottom: 1px solid #E3E7ED !important;
+  color: #111827 !important;
+}
+.data-table tbody tr:hover { background: #F4F6F9 !important; }
+.data-table td, .data-table th { font-variant-numeric: tabular-nums; }
+
+/* numbers read left to right even inside an RTL page */
+.num, .font-mono, .data-table td.num { direction: ltr; unicode-bidi: isolate; }
+
+/* ---- badges: tinted, no borders shouting ------------------------------ */
+.badge { border-radius: 999px !important; font-size: 0.72rem !important; font-weight: 600 !important; padding: 3px 10px !important; border: 1px solid transparent !important; }
+.badge-success, .badge-info { background: #E8EEFC !important; color: #2B5CE6 !important; border-color: #BFD0F7 !important; }
+.badge-warning { background: #F6EEDC !important; color: #8A6116 !important; }
+.badge-danger { background: #F7E5E3 !important; color: #A3392F !important; }
+.badge-neutral, .badge-cyan, .badge-indigo { background: #F4F6F9 !important; color: #5B6472 !important; border-color: #D6DBE2 !important; }
+
+/* ---- scrollbars ------------------------------------------------------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #C2C9D3; border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* coloured icon squares and pills: one accent tint, never a rainbow */
+[class*="bg-amber"], [class*="bg-rose"], [class*="bg-emerald"], [class*="bg-cyan"],
+[class*="bg-blue"], [class*="bg-indigo"], [class*="bg-violet"], [class*="bg-red"],
+[class*="bg-green"], [class*="bg-teal"], [class*="bg-purple"] { background-color: #E8EEFC !important; }
+[class*="text-amber"], [class*="text-rose"], [class*="text-emerald"], [class*="text-red"],
+[class*="text-green"] { color: #2B5CE6 !important; }
+
+/* the mark in the sidebar header keeps its identity, without the gradient */
+.sidebar-header div[class*="w-11"] { background: #2B5CE6 !important; border: 1px solid #2B5CE6 !important; border-radius: 3px !important; }
+.sidebar-header div[class*="w-11"] i { color: #FFFFFF !important; }
+.sidebar-header div[class*="w-11"] span { border-color: #FFFFFF !important; background: #FFFFFF !important; }
+#sidebar-store-name { color: #111827 !important; font-size: 0.95rem !important; font-weight: 700 !important; }
+.sidebar-header p { color: #8A93A0 !important; font-size: 0.68rem !important; letter-spacing: .06em !important; }
+nav span[class*="tracking-widest"] { color: #8A93A0 !important; font-size: 0.64rem !important; font-weight: 600 !important; letter-spacing: .08em !important; }
+
+/* ---- modal: same surfaces as the page, not a dark sheet --------------- */
+#modal-overlay { background: rgba(20, 20, 18, 0.32) !important; backdrop-filter: none !important; }
+#modal-content {
+  background: #FFFFFF !important;
+  border: 1px solid #D6DBE2 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 24px 60px -30px rgba(0,0,0,.45) !important;
+  color: #111827 !important;
+}
+#modal-content .card { border: none !important; box-shadow: none !important; background: transparent !important; }
+#modal-content h3, #modal-content h4 { color: #111827 !important; font-size: 1rem !important; }
+#modal-content .form-label, #modal-content label { color: #5B6472 !important; }
+#modal-content .text-slate-300, #modal-content .text-slate-400 { color: #5B6472 !important; }
+#modal-content [class*="border-slate-7"], #modal-content [class*="border-slate-8"] { border-color: #D6DBE2 !important; }
+#modal-content [class*="bg-slate-9"], #modal-content [class*="bg-slate-8"] { background-color: #F4F6F9 !important; }

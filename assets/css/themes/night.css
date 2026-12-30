@@ -1,0 +1,205 @@
+/* Direction: Refined dark. Generated, then tuned by hand. */
+:root {
+  --bg-main: #14161A;
+  --bg-sidebar: #111317;
+  --bg-header: #16181D;
+  --bg-card: #1A1D22;
+  --bg-card-hover: #1F232A;
+  --bg-surface-hover: #22262E;
+  --text-primary: #E9E7E3;
+  --text-secondary: #9BA1A8;
+  --text-muted: #6F757C;
+  --border-color: #2A2F37;
+  --border-strong: #353B44;
+  --neon-cyan: #C9A96A;
+  --accent-ink: #1A1D22;
+  --accent-soft: #2A2620;
+  --accent-soft-border: #4A4030;
+  --radiusCard: 6px;
+  --radiusCtl: 4px;
+  --shadow: none;
+  --shadowHover: none;
+  --padY: 12px;
+  --padX: 16px;
+  --headBg: #1E2228;
+  --rowBorder: #262B33;
+  --navActive: #22262E;
+  --navActiveText: #E9E7E3;
+  --navBar: #C9A96A;
+  --navRadius: 4px;
+  --gradient-primary: #C9A96A;
+  --gradient-secondary: #C9A96A;
+  --gradient-accent: #C9A96A;
+}
+
+/* ---- the same fixes in every direction -------------------------------- */
+html { font-size: 16px; }
+body {
+  background: #14161A !important;
+  background-image: none !important;
+  color: #E9E7E3 !important;
+  font-size: 14.6px !important;
+  line-height: 1.7 !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* no gradients, no glows, no pulsing: those are what read as cheap */
+[class*="bg-gradient"] { background-image: none !important; }
+[class*="text-transparent"] {
+  color: #E9E7E3 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background-image: none !important;
+}
+[class*="animate-"] { animation: none !important; }
+[class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+[class*="shadow"] { box-shadow: none !important; }
+[class*="rounded-"] { border-radius: 4px !important; }
+.rounded-full, [class*="rounded-full"] { border-radius: 999px !important; }
+
+/* ---- surfaces --------------------------------------------------------- */
+#sidebar { background: #111317 !important; border-left: 1px solid #2A2F37 !important; }
+#top-bar { background: #16181D !important; border-bottom: 1px solid #2A2F37 !important; height: 60px !important; }
+#main-content, #page-content { background: #14161A !important; }
+.card, .stat-card {
+  background: #1A1D22 !important;
+  border: 1px solid #2A2F37 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.card:hover, .stat-card:hover { border-color: #353B44 !important; box-shadow: none !important; transform: none !important; }
+.card-header { background: transparent !important; border-bottom: 1px solid #2A2F37 !important; padding: 14px 18px !important; }
+.card-body { padding: 18px !important; }
+
+/* ---- type ------------------------------------------------------------- */
+h1, h2, h3, .card-header h3, #page-title {
+  color: #E9E7E3 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
+}
+#page-title { font-size: 1.15rem !important; }
+.form-label { color: #9BA1A8 !important; font-size: 0.78rem !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+p, span, div, td, th, label, li { color: inherit; }
+
+/* ---- the slate palette is remapped, so no page keeps the old colours -- */
+[class*="text-white"], [class*="text-slate-1"], [class*="text-slate-2"] { color: #E9E7E3 !important; }
+[class*="text-slate-3"], [class*="text-slate-4"], [class*="text-slate-5"] { color: #9BA1A8 !important; }
+[class*="text-slate-6"] { color: #6F757C !important; }
+[class*="text-cyan"], [class*="text-blue"], [class*="text-indigo"], [class*="text-violet"] { color: #C9A96A !important; }
+[class*="bg-slate-9"], [class*="bg-slate-8"] { background-color: #1F232A !important; }
+[class*="bg-slate-7"] { background-color: #22262E !important; }
+[class*="border-slate-7"], [class*="border-slate-8"], [class*="border-cyan"], [class*="border-blue"] { border-color: #2A2F37 !important; }
+
+/* ---- controls --------------------------------------------------------- */
+.form-input, input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select, textarea {
+  background: #1A1D22 !important;
+  border: 1px solid #2A2F37 !important;
+  border-radius: 4px !important;
+  color: #E9E7E3 !important;
+  font-size: 0.86rem !important;
+  padding: 8px 11px !important;
+}
+.form-input:focus, input:focus, select:focus, textarea:focus {
+  border-color: #C9A96A !important;
+  box-shadow: 0 0 0 3px #2A2620 !important;
+  outline: none !important;
+}
+select.form-input option { background: #1A1D22 !important; color: #E9E7E3 !important; }
+.btn { border-radius: 4px !important; font-size: 0.85rem !important; font-weight: 600 !important; padding: 8px 16px !important; box-shadow: none !important; transform: none !important; }
+.btn-primary { background: #C9A96A !important; color: #1A1D22 !important; border: 1px solid #C9A96A !important; }
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-secondary { background: #1F232A !important; color: #E9E7E3 !important; border: 1px solid #2A2F37 !important; }
+.btn-secondary:hover { background: #22262E !important; color: #E9E7E3 !important; border-color: #353B44 !important; }
+.btn-danger { background: transparent !important; color: #B4433C !important; border: 1px solid #E4C4C1 !important; }
+.btn-success { background: transparent !important; color: #C9A96A !important; border: 1px solid #4A4030 !important; }
+.btn-sm { padding: 5px 10px !important; font-size: 0.78rem !important; }
+
+/* ---- navigation ------------------------------------------------------- */
+.nav-item {
+  border-radius: 4px !important;
+  margin: 1px 10px !important;
+  padding: 9px 12px !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  color: #9BA1A8 !important;
+  border-right: none !important;
+  border-inline-start: 3px solid transparent !important;
+}
+.nav-item i { color: #6F757C !important; font-size: 0.95rem !important; width: 20px !important; }
+.nav-item:hover { background: #1F232A !important; color: #E9E7E3 !important; transform: none !important; }
+.nav-item:hover i { color: #9BA1A8 !important; }
+.nav-item.active {
+  background: #22262E !important;
+  color: #E9E7E3 !important;
+  border-inline-start-color: #C9A96A !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+.nav-item.active i { color: #C9A96A !important; }
+
+/* ---- tables: readable at a glance, same density ----------------------- */
+.data-table thead { background: #1E2228 !important; }
+.data-table th {
+  padding: 12px 16px !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: #9BA1A8 !important;
+  border-bottom: 1px solid #353B44 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.data-table td {
+  padding: 12px 16px !important;
+  font-size: 0.84rem !important;
+  border-bottom: 1px solid #262B33 !important;
+  color: #E9E7E3 !important;
+}
+.data-table tbody tr:hover { background: #1F232A !important; }
+.data-table td, .data-table th { font-variant-numeric: tabular-nums; }
+
+/* numbers read left to right even inside an RTL page */
+.num, .font-mono, .data-table td.num { direction: ltr; unicode-bidi: isolate; }
+
+/* ---- badges: tinted, no borders shouting ------------------------------ */
+.badge { border-radius: 999px !important; font-size: 0.72rem !important; font-weight: 600 !important; padding: 3px 10px !important; border: 1px solid transparent !important; }
+.badge-success, .badge-info { background: #2A2620 !important; color: #C9A96A !important; border-color: #4A4030 !important; }
+.badge-warning { background: #F6EEDC !important; color: #8A6116 !important; }
+.badge-danger { background: #F7E5E3 !important; color: #A3392F !important; }
+.badge-neutral, .badge-cyan, .badge-indigo { background: #1F232A !important; color: #9BA1A8 !important; border-color: #2A2F37 !important; }
+
+/* ---- scrollbars ------------------------------------------------------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #353B44; border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* coloured icon squares and pills: one accent tint, never a rainbow */
+[class*="bg-amber"], [class*="bg-rose"], [class*="bg-emerald"], [class*="bg-cyan"],
+[class*="bg-blue"], [class*="bg-indigo"], [class*="bg-violet"], [class*="bg-red"],
+[class*="bg-green"], [class*="bg-teal"], [class*="bg-purple"] { background-color: #2A2620 !important; }
+[class*="text-amber"], [class*="text-rose"], [class*="text-emerald"], [class*="text-red"],
+[class*="text-green"] { color: #C9A96A !important; }
+
+/* the mark in the sidebar header keeps its identity, without the gradient */
+.sidebar-header div[class*="w-11"] { background: #C9A96A !important; border: 1px solid #C9A96A !important; border-radius: 4px !important; }
+.sidebar-header div[class*="w-11"] i { color: #1A1D22 !important; }
+.sidebar-header div[class*="w-11"] span { border-color: #111317 !important; background: #1A1D22 !important; }
+#sidebar-store-name { color: #E9E7E3 !important; font-size: 0.95rem !important; font-weight: 700 !important; }
+.sidebar-header p { color: #6F757C !important; font-size: 0.68rem !important; letter-spacing: .06em !important; }
+nav span[class*="tracking-widest"] { color: #6F757C !important; font-size: 0.64rem !important; font-weight: 600 !important; letter-spacing: .08em !important; }
+
+/* ---- modal: same surfaces as the page, not a dark sheet --------------- */
+#modal-overlay { background: rgba(20, 20, 18, 0.32) !important; backdrop-filter: none !important; }
+#modal-content {
+  background: #1A1D22 !important;
+  border: 1px solid #2A2F37 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 24px 60px -30px rgba(0,0,0,.45) !important;
+  color: #E9E7E3 !important;
+}
+#modal-content .card { border: none !important; box-shadow: none !important; background: transparent !important; }
+#modal-content h3, #modal-content h4 { color: #E9E7E3 !important; font-size: 1rem !important; }
+#modal-content .form-label, #modal-content label { color: #9BA1A8 !important; }
+#modal-content .text-slate-300, #modal-content .text-slate-400 { color: #9BA1A8 !important; }
+#modal-content [class*="border-slate-7"], #modal-content [class*="border-slate-8"] { border-color: #2A2F37 !important; }
+#modal-content [class*="bg-slate-9"], #modal-content [class*="bg-slate-8"] { background-color: #1F232A !important; }

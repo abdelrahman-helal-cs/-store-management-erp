@@ -1,0 +1,26 @@
+{
+  "name": "vision-tv-erp",
+  "version": "3.0.0",
+  "description": "نظام إدارة أعمال ومشتريات لسطح المكتب (Electron + SQLite) — VisionTV ERP",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/migration.test.js test/reliability.test.js test/backup.test.js",
+    "migrate": "node tools/migrate-cli.js",
+    "check": "node tools/check-consistency.js",
+    "import:preview": "node tools/import-cli.js",
+    "import:build": "node tools/import-to-db.js",
+    "import:verify": "node tools/verify-import.js",
+    "build": "electron-packager . VisionTV_ERP --platform=win32 --arch=x64 --overwrite --prune=true"
+  },
+  "devDependencies": {
+    "electron": "^42.3.3",
+    "electron-packager": "^17.1.2"
+  },
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  }
+}

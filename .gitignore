@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+
+# the shop's own data — never in the repository
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+backups/
+data/*.db
+data/*.sqlite
+data/backups/
+
+# customer and supplier invoice files
+*.xlsx
+*.xls
+!assets/**/*.xlsx
+
+# backups exported from the program
+vision-tv-erp-backup-*.json
+visiontv-*.json
+
+# logs and crash output
+*.log
+npm-debug.log*
+startup-error.log
+crash*.dmp
+
+# builds
+VisionTV_ERP-win32-x64/
+VisionTV-ERP-win32-x64/
+dist/
+out/
+winbuild/
+
+# editor and system noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# local scratch from the test harness
+/tmp/
+*.tmp

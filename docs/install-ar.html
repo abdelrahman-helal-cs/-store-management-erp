@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تحديث البرنامج - تعليمات</title>
+<style>
+  body { font-family: "Segoe UI", Tahoma, sans-serif; background: #F6F5F1; color: #23211D; margin: 0; padding: 32px; line-height: 1.9; }
+  .sheet { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #E6E2D9; border-radius: 12px; padding: 28px 32px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .sub { color: #6E6961; font-size: .9rem; margin: 0 0 22px; }
+  h2 { font-size: 1rem; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid #EFECE5; }
+  ol, ul { padding-inline-start: 22px; margin: 8px 0; }
+  li { margin-bottom: 8px; }
+  code { background: #F1EFE9; border-radius: 4px; padding: 1px 6px; font-family: Consolas, monospace; direction: ltr; display: inline-block; }
+  .warn { background: #FBF4E6; border: 1px solid #E8D5B0; color: #6B4E12; border-radius: 9px; padding: 12px 14px; margin: 14px 0; }
+  .ok { background: #EAF1EE; border: 1px solid #CBDDD7; color: #234F45; border-radius: 9px; padding: 12px 14px; margin: 14px 0; }
+  .path { direction: ltr; display: inline-block; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>تحديث البرنامج — تعليمات التشغيل</h1>
+  <p class="sub">هذه النسخة تعمل بجانب برنامجك الحالي ولا تلمسه. اقرأ الخطوات بالترتيب.</p>
+
+  <div class="warn">
+    <strong>قبل أي شيء:</strong> انسخ مجلد البرنامج القديم بالكامل إلى مجلد جديد (مثلًا <code>VisionTV-ERP-جديد</code>)،
+    واعمل على النسخة الجديدة فقط. لا تحذف ولا تستبدل أي ملف داخل المجلد الأصلي.
+  </div>
+
+  <h2>1) تركيب الملفات</h2>
+  <ol>
+    <li>افتح النسخة الجديدة من المجلد.</li>
+    <li>احذف مجلد <code>resources\app</code> الموجود داخلها فقط.</li>
+    <li>فك ضغط الملف المرفق، وضع المجلد الناتج <code>app</code> مكانه داخل <code>resources</code>.</li>
+    <li>شغّل <code>VisionTV-ERP.exe</code> من النسخة الجديدة.</li>
+  </ol>
+
+  <h2>2) أول تشغيل</h2>
+  <ol>
+    <li>سيظهر شريط تنبيه في أعلى الصفحة يقول إن بيانات النسخة السابقة لم تُستورد بعد. هذا طبيعي.</li>
+    <li>افتح <strong>النسخ الاحتياطي</strong> واستعد ملف JSON الذي صدّرته من البرنامج القديم.</li>
+    <li>تأكد أن الفواتير والأصناف والعملاء ظهروا، وأن اسم المنشأة صحيح.</li>
+  </ol>
+
+  <h2>3) الجرد قبل البيع</h2>
+  <ol>
+    <li>افتح <strong>الأصناف والمخزون</strong> ثم <strong>جرد المخزون</strong>.</li>
+    <li>اكتب الكمية التي عددتها فعليًا لكل صنف، ثم احفظ. الفرق يُسجَّل كحركة تسوية، فلا يضيع أثر الرقم القديم.</li>
+  </ol>
+
+  <h2>4) التأكد أن كل شيء سليم</h2>
+  <ol>
+    <li>افتح <strong>الإعدادات العامة</strong> واضغط <strong>فحص اتساق البيانات</strong>.</li>
+    <li>يجب أن تظهر رسالة: «كل شيء متوافق».</li>
+  </ol>
+  <div class="ok">لو ظهرت هذه الرسالة، فالبرنامج جاهز للعمل على بياناتك.</div>
+
+  <h2>أين تُحفظ البيانات</h2>
+  <ul>
+    <li>قاعدة البيانات: <span class="path">%APPDATA%\vision-tv-erp\data\visiontv.db</span></li>
+    <li>النسخ الاحتياطية اليومية: <span class="path">%APPDATA%\vision-tv-erp\data\backups</span></li>
+  </ul>
+  <p class="sub">نفس المجلد الذي كان يستخدمه البرنامج القديم، وبياناته القديمة لم تُمس.</p>
+
+  <h2>لو حدث خطأ</h2>
+  <p>أرسل هذه الثلاثة:</p>
+  <ol>
+    <li>صورة للشاشة التي ظهر فيها الخطأ.</li>
+    <li>ملف <span class="path">startup-error.log</span> من مجلد البيانات أعلاه، إن وُجد.</li>
+    <li>وصف قصير: ماذا كنت تفعل قبل ظهور الخطأ.</li>
+  </ol>
+</div>
+</body>
+</html>

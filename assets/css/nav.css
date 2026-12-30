@@ -1,0 +1,269 @@
+/* ---------------------------------------------------------------------------
+   nav.css - the shell around the pages: five sidebar groups, the quick actions
+   in the top bar, and the business switcher.
+
+   Loaded after the direction stylesheet, so it reads the direction's variables
+   (--bg-card, --border-color, --navBar, ...) and stays the same file for all
+   three directions. The few !important lines exist because the direction files
+   set those properties that way.
+   --------------------------------------------------------------------------- */
+
+/* ---- sidebar groups ----------------------------------------------------- */
+#main-nav { padding: 4px 0 12px; }
+
+.nav-group { margin: 0 0 1px; }
+
+.nav-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 16px);
+  margin: 3px 8px 1px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radiusCtl, 8px);
+  font-family: inherit;
+  font-size: 0.69rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em;
+  color: var(--text-muted) !important;
+  transition: color .15s ease, background .15s ease;
+}
+.nav-group-head > span { display: flex; align-items: center; gap: 8px; }
+.nav-group-head i { font-size: 0.72rem; opacity: .9; }
+.nav-group-head .caret { font-size: 0.58rem; transition: transform .18s ease; }
+.nav-group-head:hover { background: var(--bg-card-hover) !important; color: var(--text-secondary) !important; }
+.nav-group-head:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 1px; }
+
+.nav-group > .nav-group-items { display: none; }
+.nav-group.open > .nav-group-items { display: block; }
+.nav-group.open > .nav-group-head { color: var(--text-secondary) !important; }
+.nav-group.open > .nav-group-head .caret { transform: rotate(180deg); }
+
+/* the group that holds the page you are on stays marked, folded or not */
+.nav-group.has-active > .nav-group-head { color: var(--navActiveText, var(--text-primary)) !important; }
+.nav-group.has-active > .nav-group-head > span::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  display: inline-block;
+}
+
+/* items sit one step in from the group head, so the hierarchy reads */
+.nav-group-items .nav-item {
+  padding-inline-start: 24px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  line-height: 1.4 !important;
+}
+/* five groups have to fit above the fold on a 768-tall shop screen */
+.sidebar-header { padding: 15px 18px !important; }
+#main-nav { padding: 2px 0 8px !important; }
+
+/* ---- top bar: quick actions and the business switcher ------------------- */
+#top-bar { gap: 10px; }
+#top-bar .top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.quick-actions { display: flex; align-items: center; gap: 6px; }
+
+.quick-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px !important;
+  border-radius: var(--radiusCtl, 8px) !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  font-family: inherit;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+.quick-action:hover { background: var(--bg-surface-hover) !important; border-color: var(--border-strong) !important; }
+.quick-action i { color: var(--neon-cyan) !important; font-size: 0.72rem; }
+.quick-action.primary {
+  background: var(--navBar) !important;
+  border-color: var(--navBar) !important;
+  color: var(--accent-ink) !important;
+}
+.quick-action.primary i { color: var(--accent-ink) !important; }
+.quick-action.primary:hover { filter: brightness(0.95); }
+
+.biz-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radiusCtl, 8px) !important;
+  background: var(--bg-card) !important;
+  max-width: 240px;
+}
+.biz-switch i { color: var(--neon-cyan) !important; font-size: 0.78rem; }
+.biz-switch select {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-family: inherit;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+  max-width: 195px;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+.biz-switch select:focus { outline: none !important; box-shadow: none !important; }
+.biz-switch select option { background: var(--bg-card); color: var(--text-primary); }
+
+/* the search box gives up width before the actions do */
+#top-bar > div[class*="max-w-xs"] { max-width: 340px !important; margin-inline: 12px !important; }
+
+/* ---- the new pages ------------------------------------------------------ */
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.page-head h2 { margin: 0; }
+.page-head p { margin: 4px 0 0; font-size: 0.8rem !important; color: var(--text-muted) !important; }
+
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.stat-box {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radiusCard, 12px) !important;
+  padding: 14px 16px !important;
+}
+.stat-box .lbl { font-size: 0.72rem !important; font-weight: 600; color: var(--text-muted) !important; margin: 0 0 6px; }
+.stat-box .val { font-size: 1.06rem !important; font-weight: 700; color: var(--text-primary) !important; margin: 0; font-variant-numeric: tabular-nums; }
+.stat-box .val.pos { color: var(--neon-cyan) !important; }
+.stat-box .val.neg { color: #B4433C !important; }
+.stat-box .hint { font-size: 0.68rem !important; color: var(--text-muted) !important; margin: 4px 0 0; }
+
+.table-card { background: var(--bg-card) !important; border: 1px solid var(--border-color) !important; border-radius: var(--radiusCard, 12px) !important; overflow: hidden; }
+.table-card .data-table { width: 100%; border-collapse: collapse; }
+.table-card .data-table th, .table-card .data-table td { text-align: right; }
+.table-card .data-table td.num, .table-card .data-table th.num { direction: ltr; unicode-bidi: isolate; text-align: right; font-variant-numeric: tabular-nums; }
+.table-card .data-table td.actions { white-space: nowrap; }
+
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.tile {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radiusCard, 12px) !important;
+  padding: 16px !important;
+}
+.tile.current { border-color: var(--neon-cyan) !important; }
+.tile h4 { margin: 0 0 2px; font-size: 0.95rem !important; }
+.tile .meta { font-size: 0.74rem !important; color: var(--text-muted) !important; margin: 2px 0 0; }
+.tile .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tile .actions { display: flex; gap: 6px; margin-top: 12px; }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem !important; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-secondary) !important; }
+.chip.on { background: var(--accent-soft, #EAF1EE) !important; border-color: var(--accent-soft-border, #CBDDD7) !important; color: var(--navActiveText, var(--text-primary)) !important; }
+
+/* theme picker: a small strip of each direction, so the choice is visible */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.theme-card {
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radiusCard, 12px) !important;
+  background: var(--bg-card) !important;
+  padding: 10px !important;
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+}
+.theme-card.active { border-color: var(--neon-cyan) !important; }
+.theme-card .strip { display: flex; height: 46px; border-radius: calc(var(--radiusCtl, 8px) - 1px); overflow: hidden; margin-bottom: 8px; }
+.theme-card .strip span { flex: 1; }
+.theme-card .name { font-size: 0.84rem !important; font-weight: 700; color: var(--text-primary) !important; }
+.theme-card .note { font-size: 0.7rem !important; color: var(--text-muted) !important; line-height: 1.5; margin-top: 2px; }
+
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+.field { margin-bottom: 12px; }
+.field label { display: block; margin-bottom: 5px; }
+
+/* ---- small screens: the groups fold, the labels keep their size -------- */
+@media (max-width: 1360px) {
+  #current-datetime { display: none; }
+}
+@media (max-width: 1200px) {
+  #sidebar { width: 248px !important; min-width: 248px !important; }
+  .quick-action .qa-label { display: none; }
+  .quick-action { padding: 7px 9px !important; }
+  .biz-switch { max-width: 190px; }
+  .biz-switch select { max-width: 145px; }
+  #top-bar > div[class*="max-w-xs"] { max-width: 240px !important; }
+}
+@media (max-width: 900px) {
+  /* below this the sidebar becomes a drawer; the menu button brings it in */
+  #sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 268px !important;
+    min-width: 268px !important;
+    transform: translateX(100%);
+    box-shadow: -20px 0 44px -26px rgba(0, 0, 0, .55);
+    z-index: 60;
+  }
+  #sidebar.open { transform: translateX(0); }
+  #menu-toggle { display: inline-flex !important; align-items: center; justify-content: center; }
+  #top-bar { padding: 0 14px !important; height: 56px !important; }
+  #page-content { padding: 14px !important; }
+  .page-head { flex-direction: column; }
+  #top-bar > div[class*="max-w-xs"] { max-width: 160px !important; }
+}
+@media (max-height: 800px) {
+  .nav-item { padding-top: 7px !important; padding-bottom: 7px !important; }
+  .sidebar-header { padding: 14px 16px !important; }
+}
+
+/* the old "online" pulse dot on the logo means nothing in an offline app */
+.sidebar-header span[class*="rounded-full"] { display: none !important; }
+
+/* ---- container-width fixes -------------------------------------------- */
+/* Tailwind's breakpoints read the window, not the column the page sits in, so
+   on a 1024 screen the content area is 776 wide while lg: rules still ask for
+   four columns. These pull the grids back to what actually fits. */
+@media (max-width: 1240px) {
+  #page-content .grid[class*="lg:grid-cols-4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #page-content .grid[class*="lg:grid-cols-3"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #page-content .grid[class*="lg:grid-cols-2"] { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+  .data-table td, .data-table th { padding: 9px 10px !important; }
+}
+@media (max-width: 980px) {
+  #page-content .grid[class*="md:grid-cols-2"],
+  #page-content .grid[class*="md:grid-cols-3"] { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+  #page-content .grid[class*="sm:grid-cols-3"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ---- startup notices --------------------------------------------------- */
+.vt-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #E8D5B0;
+  background: #FBF4E6;
+  border-radius: var(--radiusCard, 12px);
+  color: #6B4E12;
+}
+.vt-notice-list { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.vt-notice-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; line-height: 1.6; }
+.vt-notice-row i { margin-top: 3px; font-size: 0.78rem; color: #A97B1E; }
+.vt-notice-close {
+  border: 0;
+  background: transparent;
+  color: #8A6A2A;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+[data-theme="night"] .vt-notice { background: #2A2620; border-color: #4A4030; color: #E3D3AE; }
